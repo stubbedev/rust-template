@@ -117,8 +117,8 @@ them the toolchain and every dev tool) current.
 ## Linting
 
 `Cargo.toml`'s `[workspace.lints]` (which the root crate opts into with
-`[lints] workspace = true`, as must every crate added to the workspace) denies clippy's `all`, `pedantic` and `cargo` groups
-plus a curated set of `restriction` and `nursery` lints, and `just lint`
+`[lints] workspace = true`, as must every crate added to the workspace) denies clippy's `all`, `pedantic`, `cargo` and `nursery` groups
+plus a curated set of `restriction` lints, and `just lint`
 passes `-D warnings`, so every finding fails the build. The extra lints:
 
 - forbid panicking paths: `unwrap_used`, `expect_used`, `panic`,
@@ -129,6 +129,8 @@ passes `-D warnings`, so every finding fails the build. The extra lints:
 - forbid silent suppressions: `allow_attributes` and
   `allow_attributes_without_reason`, so every exception is an
   `#[expect(lint, reason = "...")]` that errors once it no longer applies
+- forbid silent numeric bugs: `arithmetic_side_effects` (use `checked_*`,
+  `saturating_*` or `wrapping_*`) and `as_conversions` (use `From`/`TryFrom`)
 - keep output deterministic: `iter_over_hash_type`
 - require explicit `return`: `implicit_return` (`needless_return`
   contradicts it and is allowed)
